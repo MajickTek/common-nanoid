@@ -25,20 +25,7 @@ public class NanoId {
    * @since 0.1.0
    */
   public static String next() {
-    try {
-      // Generating nanoid with default setting
-      var secureRandom = SecureRandom.getInstance(SECURE_RANDOM_ALGORITHM);
-      var chars = DEFAULT_ALPHABET.toCharArray();
-      var nanoId = new StringBuilder();
-      byte[] bytes = new byte[DEFAULT_LENGTH];
-      secureRandom.nextBytes(bytes);
-      IntStream.range(0, DEFAULT_LENGTH)
-          .forEachOrdered(index -> nanoId.append(chars[bytes[index] & chars.length - 1]));
-      return nanoId.toString();
-    } catch (NoSuchAlgorithmException e) {
-      // Handling errors
-      throw new RuntimeException(e);
-    }
+    return next(DEFAULT_LENGTH, DEFAULT_ALPHABET);
   }
 
   /**
