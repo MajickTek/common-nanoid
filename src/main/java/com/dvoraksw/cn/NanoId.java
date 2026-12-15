@@ -45,8 +45,8 @@ public class NanoId {
       var nanoID = new char[length];
 
       for(int i = 0; i < this.length; i++) {
-			  nanoID[i] = chars[random.nextInt(chars.length)];
-		  }
+		 nanoID[i] = chars[random.nextInt(chars.length)];
+	  }
       
       return String.copyValueOf(nanoID);
     } catch (NoSuchAlgorithmException e) {
