@@ -41,11 +41,14 @@ public class NanoId {
     try {
       // Generating nanoid with custom settings
       var chars = alphabet.toCharArray();
-      var nanoId = new StringBuilder();
       
-      IntStream.range(0, length)
-          .forEachOrdered(_ -> nanoId.append(secureRandom.nextInt(chars.length));
-      return nanoId.toString();
+      var nanoID = new char[length];
+
+      for(int i = 0; i < this.length; i++) {
+			  nanoID[i] = chars[random.nextInt(chars.length)];
+		  }
+      
+      return String.copyValueOf(nanoID);
     } catch (NoSuchAlgorithmException e) {
       // Handling errors
       throw new RuntimeException(e);
