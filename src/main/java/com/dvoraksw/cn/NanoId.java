@@ -10,6 +10,7 @@ public class NanoId {
   private static final int DEFAULT_LENGTH = 21;
   private static final String DEFAULT_ALPHABET =
       "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
+  private static final SecureRandom secureRandom = SecureRandom.getInstance(SECURE_RANDOM_ALGORITHM);
 
   /**
    * Creates a new instance of the NanoId generator.
@@ -39,7 +40,6 @@ public class NanoId {
   public static String next(int length, String alphabet) {
     try {
       // Generating nanoid with custom settings
-      var secureRandom = SecureRandom.getInstance(SECURE_RANDOM_ALGORITHM);
       var chars = alphabet.toCharArray();
       var nanoId = new StringBuilder();
       byte[] bytes = new byte[length];
