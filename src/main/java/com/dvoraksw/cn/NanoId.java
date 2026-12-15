@@ -6,7 +6,7 @@ import java.util.stream.IntStream;
 
 /** The class implements NanoId generator. */
 public class NanoId {
-  private static final String SECURE_RANDOM_ALGORITHM = "SHA1PRNG";
+  private static final String SECURE_RANDOM_ALGORITHM = "DRBG";
   private static final int DEFAULT_LENGTH = 21;
   private static final String DEFAULT_ALPHABET =
       "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
